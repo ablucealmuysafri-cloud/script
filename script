@@ -1,4 +1,4 @@
--- HEX | Key System (v2.1 - fixed)
+-- HEX | Key System (v2.1)
 -- made by Hex
 
 local Players          = game:GetService("Players")
@@ -13,7 +13,7 @@ local LOADER_URL  = "https://api.luarmor.net/files/v4/loaders/c1a65c331ac2355d7b
 local MAX_ATTEMPTS  = 5
 local COOLDOWN_TIME = 30
 
--- // ScreenGui (created FIRST so any later error doesn't hide it)
+-- // ScreenGui
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name           = "HEX_KeySystem"
 ScreenGui.ResetOnSpawn   = false
@@ -102,7 +102,7 @@ Status.TextSize               = 12
 Status.TextXAlignment         = Enum.TextXAlignment.Left
 Status.Parent                 = Main
 
--- // Check Key Button (LEFT)
+-- // Check Key Button
 local CheckBtn = Instance.new("TextButton")
 CheckBtn.Size             = UDim2.new(0.46, 0, 0, 38)
 CheckBtn.Position         = UDim2.new(0, 20, 0, 155)
@@ -118,7 +118,7 @@ local CheckCorner = Instance.new("UICorner")
 CheckCorner.CornerRadius = UDim.new(0, 8)
 CheckCorner.Parent = CheckBtn
 
--- // Get Key Button (RIGHT)
+-- // Get Key Button
 local CopyBtn = Instance.new("TextButton")
 CopyBtn.Size             = UDim2.new(0.46, 0, 0, 38)
 CopyBtn.Position         = UDim2.new(0.54, 0, 0, 155)
@@ -195,7 +195,6 @@ local function beginCooldown()
     end)
 end
 
--- // Loader
 local function runLoader()
     if type(loadstring) ~= "function" then
         setStatus("loadstring is not available.")
@@ -228,7 +227,6 @@ local function runLoader()
     end
 end
 
--- // Key Check
 local function attemptKey()
     if busy or destroyed then return end
 
@@ -268,7 +266,6 @@ local function attemptKey()
     end
 end
 
--- // Events
 track(CheckBtn.MouseButton1Click:Connect(attemptKey))
 
 track(KeyBox.FocusLost:Connect(function(enterPressed)
@@ -291,7 +288,6 @@ track(CopyBtn.MouseButton1Click:Connect(function()
     end
 end))
 
--- // Dragging
 do
     local dragging, dragInput, dragStart, startPos
 
